@@ -1,0 +1,4 @@
+// abstracts/_index.scss  – barrel file for all abstracts
+@forward 'variables';
+@forward 'breakpoints';
+@forward 'mixins';

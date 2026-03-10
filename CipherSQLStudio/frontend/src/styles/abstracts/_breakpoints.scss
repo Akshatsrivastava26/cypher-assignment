@@ -1,0 +1,44 @@
+// ─────────────────────────────────────────────────────────────
+//  abstracts/_breakpoints.scss
+// ─────────────────────────────────────────────────────────────
+
+// Mobile-first breakpoint map
+$breakpoints: (
+  'xs':   320px,
+  'sm':   641px,
+  'md':   1024px,
+  'lg':   1281px,
+);
+
+/**
+ * respond-to($bp)
+ * Usage: @include respond-to('sm') { ... }
+ * Emits a min-width media query.
+ */
+@mixin respond-to($bp) {
+  $value: map-get($breakpoints, $bp);
+
+  @if $value == null {
+    @warn "Breakpoint `#{$bp}` not found in $breakpoints map.";
+  } @else {
+    @media screen and (min-width: $value) {
+      @content;
+    }
+  }
+}
+
+/**
+ * respond-below($bp)
+ * Emits a max-width media query (subtract 1px to avoid overlap).
+ */
+@mixin respond-below($bp) {
+  $value: map-get($breakpoints, $bp);
+
+  @if $value == null {
+    @warn "Breakpoint `#{$bp}` not found in $breakpoints map.";
+  } @else {
+    @media screen and (max-width: ($value - 1px)) {
+      @content;
+    }
+  }
+}

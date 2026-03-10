@@ -1,0 +1,163 @@
+// ─────────────────────────────────────────────────────────────
+//  components/_sample-data-viewer.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.sample-data-viewer {
+  @include panel-base;
+  @include flex-column;
+  height: 100%;
+
+  &__header {
+    @include panel-header;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    @include flex-center;
+    gap: $space-2;
+  }
+
+  &__tabs {
+    @include flex-center;
+    gap: $space-1;
+    padding: $space-2 $space-4;
+    background-color: $color-bg-primary;
+    border-bottom: 1px solid $color-border;
+    flex-shrink: 0;
+    overflow-x: auto;
+    @include custom-scrollbar(4px);
+  }
+
+  &__tab {
+    @include btn-reset;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    padding: $space-1 $space-3;
+    border-radius: $radius-full;
+    font-family: $font-family-mono;
+    white-space: nowrap;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background-color: $color-bg-tertiary;
+      color: $color-text-primary;
+    }
+
+    &--active {
+      background-color: rgba($color-accent, 0.15);
+      color: $color-accent;
+      border: 1px solid rgba($color-accent, 0.3);
+    }
+  }
+
+  &__view-toggle {
+    @include flex-center;
+    gap: $space-1;
+    padding: $space-2 $space-4;
+    background-color: $color-bg-secondary;
+    border-bottom: 1px solid $color-border;
+    flex-shrink: 0;
+  }
+
+  &__view-btn {
+    @include btn-reset;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    padding: $space-1 $space-2;
+    border-radius: $radius-sm;
+    transition: color $transition-fast, background-color $transition-fast;
+
+    &--active {
+      color: $color-text-primary;
+      background-color: $color-bg-tertiary;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    @include custom-scrollbar;
+  }
+
+  // ── Schema view ────────────────────────────────────────────
+  &__schema {
+    padding: $space-3;
+
+    table {
+      font-size: $font-size-xs;
+    }
+
+    th {
+      padding: $space-2 $space-3;
+      text-align: left;
+      font-weight: $font-weight-semibold;
+      color: $color-text-muted;
+      background-color: $color-bg-tertiary;
+      font-size: $font-size-xs;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid $color-border;
+    }
+
+    td {
+      padding: $space-2 $space-3;
+      border-bottom: 1px solid rgba($color-border, 0.5);
+      color: $color-text-secondary;
+
+      &:first-child {
+        color: $color-accent;
+        font-family: $font-family-mono;
+      }
+
+      &:nth-child(2) {
+        color: $color-info;
+        font-family: $font-family-mono;
+      }
+    }
+  }
+
+  // ── Data preview ───────────────────────────────────────────
+  &__preview {
+    overflow: auto;
+    @include custom-scrollbar;
+    height: 100%;
+
+    table { font-size: $font-size-xs; }
+
+    th {
+      padding: $space-2 $space-3;
+      text-align: left;
+      font-weight: $font-weight-semibold;
+      color: $color-text-secondary;
+      background-color: $color-bg-tertiary;
+      white-space: nowrap;
+      border-bottom: 1px solid $color-border;
+      position: sticky;
+      top: 0;
+    }
+
+    td {
+      padding: $space-2 $space-3;
+      border-bottom: 1px solid rgba($color-border, 0.4);
+      color: $color-text-primary;
+      font-family: $font-family-mono;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover td {
+      background-color: rgba($color-bg-tertiary, 0.4);
+    }
+  }
+
+  &__empty {
+    @include flex-center;
+    height: 80px;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+  }
+}

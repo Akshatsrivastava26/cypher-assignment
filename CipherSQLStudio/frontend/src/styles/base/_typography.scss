@@ -1,0 +1,37 @@
+// ─────────────────────────────────────────────────────────────
+//  base/_typography.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+h1 { font-size: $font-size-2xl; }
+h2 { font-size: $font-size-xl; }
+h3 { font-size: $font-size-lg; }
+h4 { font-size: $font-size-md; }
+h5 { font-size: $font-size-base; }
+h6 { font-size: $font-size-sm; }
+
+p {
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+}
+
+.text {
+  &--muted    { color: $color-text-muted; }
+  &--accent   { color: $color-accent; }
+  &--success  { color: $color-success; }
+  &--error    { color: $color-error; }
+  &--warning  { color: $color-warning; }
+  &--mono     { font-family: $font-family-mono; }
+  &--sm       { font-size: $font-size-sm; }
+  &--xs       { font-size: $font-size-xs; }
+  &--semibold { font-weight: $font-weight-semibold; }
+  &--bold     { font-weight: $font-weight-bold; }
+}

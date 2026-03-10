@@ -1,0 +1,95 @@
+// ─────────────────────────────────────────────────────────────
+//  components/_sql-editor.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.sql-editor {
+  @include panel-base;
+  @include flex-column;
+  height: 100%;
+
+  &__header {
+    @include panel-header;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    @include flex-center;
+    gap: $space-2;
+
+    &-icon {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__actions {
+    @include flex-center;
+    gap: $space-2;
+  }
+
+  &__monaco-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__footer {
+    @include flex-between;
+    padding: $space-3 $space-4;
+    background-color: $color-bg-tertiary;
+    border-top: 1px solid $color-border;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__hint-text {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-family: $font-family-mono;
+  }
+
+  &__run-btn {
+    @include btn-reset;
+    @include flex-center;
+    gap: $space-2;
+    background-color: $color-accent;
+    color: $color-text-inverse;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    padding: $space-2 $space-5;
+    border-radius: $radius-md;
+    transition: background-color $transition-fast, transform $transition-fast;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+      background-color: $color-accent-dark;
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &--loading {
+      position: relative;
+
+      .btn-spinner {
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba($color-text-inverse, 0.3);
+        border-top-color: $color-text-inverse;
+        border-radius: $radius-full;
+        animation: spin 0.7s linear infinite;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

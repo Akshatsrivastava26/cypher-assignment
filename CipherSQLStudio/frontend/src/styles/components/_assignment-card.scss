@@ -1,0 +1,80 @@
+// ─────────────────────────────────────────────────────────────
+//  components/_assignment-card.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.assignment-card {
+  @include panel-base;
+  padding: $space-5;
+  cursor: pointer;
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+  text-decoration: none;
+  display: block;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+    border-color: $color-accent;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $space-3;
+  }
+
+  &__category {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $space-2;
+    line-height: $line-height-tight;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-base;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: $space-4;
+  }
+
+  &__footer {
+    @include flex-between;
+  }
+
+  &__tables {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+
+    span {
+      color: $color-accent;
+      font-family: $font-family-mono;
+    }
+  }
+
+  &__arrow {
+    font-size: $font-size-base;
+    color: $color-accent;
+    transition: transform $transition-fast;
+  }
+
+  &:hover &__arrow {
+    transform: translateX(4px);
+  }
+}

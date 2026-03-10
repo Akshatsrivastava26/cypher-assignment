@@ -1,0 +1,146 @@
+// ─────────────────────────────────────────────────────────────
+//  components/_results-panel.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.results-panel {
+  @include panel-base;
+  @include flex-column;
+  height: 100%;
+
+  &__header {
+    @include panel-header;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    @include flex-center;
+    gap: $space-2;
+  }
+
+  &__meta {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    @include custom-scrollbar;
+  }
+
+  // ── Empty / error / loading states ─────────────────────────
+  &__placeholder {
+    @include flex-column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 160px;
+    gap: $space-3;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    text-align: center;
+    padding: $space-6;
+
+    &-icon {
+      font-size: 2.5rem;
+      opacity: 0.5;
+    }
+  }
+
+  &__error {
+    margin: $space-4;
+    padding: $space-4;
+    background-color: $color-error-bg;
+    border: 1px solid rgba($color-error, 0.4);
+    border-radius: $radius-md;
+    color: $color-error;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    line-height: $line-height-loose;
+
+    &-label {
+      font-weight: $font-weight-semibold;
+      margin-bottom: $space-2;
+      font-family: $font-family-base;
+      font-size: $font-size-xs;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  // ── Table ──────────────────────────────────────────────────
+  &__table-wrap {
+    @include custom-scrollbar;
+    overflow: auto;
+    height: 100%;
+  }
+
+  &__table {
+    min-width: 100%;
+    font-size: $font-size-sm;
+
+    thead tr {
+      background-color: $color-bg-tertiary;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    th {
+      padding: $space-2 $space-4;
+      text-align: left;
+      font-weight: $font-weight-semibold;
+      color: $color-text-secondary;
+      font-size: $font-size-xs;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      border-bottom: 1px solid $color-border;
+    }
+
+    td {
+      padding: $space-2 $space-4;
+      color: $color-text-primary;
+      border-bottom: 1px solid rgba($color-border, 0.5);
+      font-family: $font-family-mono;
+      font-size: $font-size-xs;
+      max-width: 300px;
+      @include truncate;
+
+      &[data-null="true"] {
+        color: $color-text-muted;
+        font-style: italic;
+      }
+    }
+
+    tbody tr {
+      transition: background-color $transition-fast;
+
+      &:hover {
+        background-color: rgba($color-bg-tertiary, 0.5);
+      }
+
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__footer {
+    padding: $space-2 $space-4;
+    border-top: 1px solid $color-border;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    flex-shrink: 0;
+    @include flex-between;
+  }
+
+  &__truncation-warning {
+    color: $color-warning;
+    font-size: $font-size-xs;
+  }
+}

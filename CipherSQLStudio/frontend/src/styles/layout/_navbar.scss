@@ -1,0 +1,79 @@
+// ─────────────────────────────────────────────────────────────
+//  layout/_navbar.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  height: $navbar-height;
+  background-color: $color-bg-secondary;
+  border-bottom: 1px solid $color-border;
+  @include flex-between;
+  padding: 0 $space-4;
+
+  @include respond-to('sm') {
+    padding: 0 $space-8;
+  }
+
+  &__brand {
+    @include flex-center;
+    gap: $space-2;
+    text-decoration: none;
+
+    &:hover { text-decoration: none; }
+  }
+
+  &__logo {
+    width: 32px;
+    height: 32px;
+    background-color: $color-accent;
+    border-radius: $radius-md;
+    @include flex-center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-text-inverse;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+
+    span {
+      color: $color-accent;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    display: none;
+
+    @include respond-to('sm') {
+      display: block;
+    }
+  }
+
+  &__right {
+    @include flex-center;
+    gap: $space-3;
+  }
+
+  &__pill {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    background-color: rgba($color-accent, 0.15);
+    color: $color-accent;
+    padding: $space-1 $space-3;
+    border-radius: $radius-full;
+    border: 1px solid rgba($color-accent, 0.3);
+    display: none;
+
+    @include respond-to('sm') {
+      display: inline-block;
+    }
+  }
+}

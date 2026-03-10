@@ -1,0 +1,87 @@
+// ─────────────────────────────────────────────────────────────
+//  components/_hint-panel.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.hint-panel {
+  @include panel-base;
+
+  &__trigger {
+    @include btn-reset;
+    @include flex-between;
+    width: 100%;
+    padding: $space-3 $space-4;
+    background-color: rgba($color-info, 0.1);
+    border-bottom: 1px solid $color-border;
+    color: $color-info;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    transition: background-color $transition-fast;
+    border-radius: 0;
+
+    &:hover {
+      background-color: rgba($color-info, 0.18);
+    }
+
+    &-left {
+      @include flex-center;
+      gap: $space-2;
+    }
+
+    &-icon { font-size: $font-size-base; }
+    &-arrow { font-size: $font-size-xs; transition: transform $transition-fast; }
+    &-arrow--open { transform: rotate(180deg); }
+  }
+
+  &__body {
+    padding: $space-4;
+    animation: fadeIn 0.2s ease;
+  }
+
+  &__loading {
+    @include flex-center;
+    gap: $space-3;
+    padding: $space-4;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+  }
+
+  &__spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid $color-bg-tertiary;
+    border-top-color: $color-info;
+    border-radius: $radius-full;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-loose;
+    border-left: 3px solid $color-info;
+    padding-left: $space-3;
+  }
+
+  &__error {
+    font-size: $font-size-sm;
+    color: $color-error;
+  }
+
+  &__footer {
+    padding: $space-2 $space-4 $space-3;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-style: italic;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

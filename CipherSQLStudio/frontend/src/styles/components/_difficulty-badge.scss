@@ -1,0 +1,43 @@
+// ─────────────────────────────────────────────────────────────
+//  components/_difficulty-badge.scss
+// ─────────────────────────────────────────────────────────────
+@use '../abstracts' as *;
+
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 2px $space-2;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    background-color: currentColor;
+  }
+
+  &--easy {
+    color: $color-easy;
+    background-color: rgba($color-easy, 0.15);
+    border: 1px solid rgba($color-easy, 0.3);
+  }
+
+  &--medium {
+    color: $color-medium;
+    background-color: rgba($color-medium, 0.15);
+    border: 1px solid rgba($color-medium, 0.3);
+  }
+
+  &--hard {
+    color: $color-hard;
+    background-color: rgba($color-hard, 0.15);
+    border: 1px solid rgba($color-hard, 0.3);
+  }
+}
